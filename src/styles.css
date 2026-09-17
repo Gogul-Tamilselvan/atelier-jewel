@@ -157,8 +157,7 @@ html { scroll-behavior: smooth; }
 button, a, input { letter-spacing: 0; }
 .font-display { font-family: var(--font-display); }
 .eyebrow { font-size: 0.7rem; line-height: 1rem; letter-spacing: 0.15em; text-transform: uppercase; }
-.monogram { display: grid; height: 2.5rem; width: 2.5rem; place-items: center; border: 1px solid currentColor; font-family: var(--font-display); font-size: 1.75rem; line-height: 1; transform: rotate(45deg); }
-.monogram::first-letter { transform: rotate(-45deg); }
+.monogram { display: grid; height: 2.5rem; width: 2.5rem; place-items: center; border: 1px solid currentColor; border-radius: 999px; font-family: var(--font-display); font-size: 1.75rem; line-height: 1; }
 .swatch { display: inline-block; height: .65rem; width: .65rem; border-radius: 999px; box-shadow: 0 0 0 1px var(--color-background), 0 0 0 2px var(--color-gold); }
 .swatch-wine { background: oklch(0.35 0.12 12); }
 .swatch-emerald { background: oklch(0.29 0.065 160); }
