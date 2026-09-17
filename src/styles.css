@@ -20,7 +20,7 @@
 
 @theme inline {
   --font-sans: "Jost", sans-serif;
-  --font-display: "Cormorant Garamond", serif;
+  --font-display: "Jost", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
