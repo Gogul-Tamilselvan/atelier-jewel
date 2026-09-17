@@ -1,0 +1,4 @@
+- [x] Create campaign imagery and design tokens
+- [x] Build shared storefront shell and interactions
+- [x] Build home, collection, and product pages
+- [x] Verify responsive layouts and shopping flows
