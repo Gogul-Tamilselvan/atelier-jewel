@@ -10,33 +10,54 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CollectionsWomenRouteImport } from './routes/collections.women'
+import { Route as ProductsZarinaSilkAnarkaliRouteImport } from './routes/products.zarina-silk-anarkali'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CollectionsWomenRoute = CollectionsWomenRouteImport.update({
+  id: '/collections/women',
+  path: '/collections/women',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsZarinaSilkAnarkaliRoute =
+  ProductsZarinaSilkAnarkaliRouteImport.update({
+    id: '/products/zarina-silk-anarkali',
+    path: '/products/zarina-silk-anarkali',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/collections/women': typeof CollectionsWomenRoute
+  '/products/zarina-silk-anarkali': typeof ProductsZarinaSilkAnarkaliRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/collections/women': typeof CollectionsWomenRoute
+  '/products/zarina-silk-anarkali': typeof ProductsZarinaSilkAnarkaliRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/collections/women': typeof CollectionsWomenRoute
+  '/products/zarina-silk-anarkali': typeof ProductsZarinaSilkAnarkaliRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/collections/women' | '/products/zarina-silk-anarkali'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/collections/women' | '/products/zarina-silk-anarkali'
+  id: '__root__' | '/' | '/collections/women' | '/products/zarina-silk-anarkali'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CollectionsWomenRoute: typeof CollectionsWomenRoute
+  ProductsZarinaSilkAnarkaliRoute: typeof ProductsZarinaSilkAnarkaliRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +69,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/collections/women': {
+      id: '/collections/women'
+      path: '/collections/women'
+      fullPath: '/collections/women'
+      preLoaderRoute: typeof CollectionsWomenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products/zarina-silk-anarkali': {
+      id: '/products/zarina-silk-anarkali'
+      path: '/products/zarina-silk-anarkali'
+      fullPath: '/products/zarina-silk-anarkali'
+      preLoaderRoute: typeof ProductsZarinaSilkAnarkaliRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CollectionsWomenRoute: CollectionsWomenRoute,
+  ProductsZarinaSilkAnarkaliRoute: ProductsZarinaSilkAnarkaliRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
